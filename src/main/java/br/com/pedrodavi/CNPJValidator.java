@@ -258,6 +258,12 @@ public class CNPJValidator {
                 info.mensagemErro = "CNPJ zerado não é válido";
                 return info;
             }
+
+            if (Character.isLetter(info.cnpjSemMascara.charAt(12)) || Character.isLetter(info.cnpjSemMascara.charAt(13))) {
+                info.valido = false;
+                info.mensagemErro = "Dígito verificador não pode conter letras";
+                return info;
+            }
             
             // Verifica formato
             if (!patternCNPJCompleto.matcher(info.cnpjSemMascara).matches()) {
@@ -292,6 +298,7 @@ public class CNPJValidator {
             if (!info.valido) {
                 info.mensagemErro = "Dígito verificador inválido";
             }
+
             
         } catch (Exception e) {
             info.valido = false;
